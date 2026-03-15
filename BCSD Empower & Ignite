@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCSD Empower & Ignite Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .tab-active { border-bottom: 4px solid #1e3a8a; color: #1e3a8a; background-color: #f8fafc; }
+        .glossary-grid dt { font-weight: 700; color: #1e3a8a; margin-top: 1rem; }
+        .glossary-grid dd { color: #4b5563; font-size: 0.875rem; margin-bottom: 0.5rem; border-bottom: 1px solid #f3f4f6; padding-bottom: 0.5rem; }
+        .mentor-card { transition: all 0.3s ease; }
+        .mentor-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .roadmap-step:last-child { border-left: none; }
+        
+        /* Animation for the interview demo */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fadeIn 0.4s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-blue-900 text-white py-10 px-6 shadow-xl relative overflow-hidden">
+        <div class="absolute right-0 top-0 opacity-10 p-4">
+            <i class="fas fa-network-wired text-9xl"></i>
+        </div>
+        <div class="max-w-5xl mx-auto flex justify-between items-center relative z-10">
+            <div>
+                <h1 class="text-4xl font-extrabold mb-2 tracking-tight">BCSD Empower & Ignite</h1>
+                <p class="text-blue-100 opacity-90 text-lg italic">"Creating a future we can all be proud of."</p>
+            </div>
+            <div class="hidden md:block text-right">
+                <span class="block text-xs uppercase tracking-widest text-blue-300 font-bold">Office of Educator Effectiveness</span>
+                <button onclick="window.print()" class="mt-2 text-sm bg-blue-800 hover:bg-blue-700 px-4 py-2 rounded-lg transition-colors border border-blue-700">
+                    <i class="fas fa-print mr-2"></i>Export View
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex">
+            <button onclick="switchTab('teacher')" id="tab-teacher" class="flex-1 py-5 font-bold text-gray-500 hover:text-blue-900 transition-all tab-active border-b-4 border-transparent">
+                <i class="fas fa-apple-alt mr-2 text-blue-600"></i>Teacher Pathway
+            </button>
+            <button onclick="switchTab('principal')" id="tab-principal" class="flex-1 py-5 font-bold text-gray-500 hover:text-blue-900 transition-all border-b-4 border-transparent">
+                <i class="fas fa-building-columns mr-2 text-indigo-600"></i>Principal Pathway
+            </button>
+            <button onclick="switchTab('resources')" id="tab-resources" class="flex-1 py-5 font-bold text-gray-500 hover:text-blue-900 transition-all border-b-4 border-transparent">
+                <i class="fas fa-folder-open mr-2 text-emerald-600"></i>District Resources
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto p-6">
+        
+        <!-- Teacher Content -->
+        <div id="content-teacher" class="space-y-8 animate-fade">
+            <!-- Teacher Mentor Support Section -->
+            <section class="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-2xl border border-blue-100 shadow-sm">
+                <div class="flex items-center mb-6">
+                    <div class="bg-blue-600 p-3 rounded-lg mr-4">
+                        <i class="fas fa-hands-helping text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-blue-900">Teacher Mentor Support</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm mentor-card border-l-4 border-blue-500">
+                        <h3 class="font-bold text-lg text-blue-800 flex items-center">
+                            <i class="fas fa-user-graduate mr-2 text-blue-500"></i>Building-Level Mentors
+                        </h3>
+                        <p class="text-gray-600 mt-2 leading-relaxed">Pairing Induction teachers with veteran peers to navigate building logistics, classroom management, and the ADEPT evaluation cycle.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm mentor-card border-l-4 border-blue-400">
+                        <h3 class="font-bold text-lg text-blue-800 flex items-center">
+                            <i class="fas fa-chalkboard-teacher mr-2 text-blue-400"></i>Instructional Coaches
+                        </h3>
+                        <p class="text-gray-600 mt-2 leading-relaxed">Dedicated district-level coaching for content mastery, standard alignment, and modeling high-leverage teaching practices.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-start mb-8">
+                    <h2 class="text-3xl font-extrabold text-slate-900">New Teacher Roadmap</h2>
+                    <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Teacher Support Track</span>
+                </div>
+                
+                <div class="space-y-10">
+                    <!-- Phase 1 -->
+                    <div class="relative pl-10 roadmap-step border-l-2 border-slate-200 pb-2">
+                        <div class="absolute -left-[13px] top-0 bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shadow-lg ring-4 ring-white">1</div>
+                        <h3 class="font-bold text-xl text-slate-800">Phase 1: Connection & Culture (Days 1–30)</h3>
+                        <ul class="list-none space-y-3 mt-4 text-gray-600">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i> <strong>Ignite Summit:</strong> Culture-building and logistical essentials.</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i> <strong>Mentor Match:</strong> Formal introduction to your building-level mentor.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="relative pl-10 roadmap-step border-l-2 border-slate-200 pb-2">
+                        <div class="absolute -left-[13px] top-0 bg-blue-400 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shadow-lg ring-4 ring-white">2</div>
+                        <h3 class="font-bold text-xl text-slate-800">Phase 2: Growth & Calibration (Days 31–60)</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 my-6">
+                            <a href="https://ed.sc.gov/educators/educator-effectiveness/professional-learning/adept-101/adept-simple-flowchart-2018-pdf/" target="_blank" class="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-blue-50 hover:border-blue-200 transition-all group">
+                                <i class="fas fa-file-pdf text-blue-600 mr-3 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-blue-800 font-bold text-sm">SC ADEPT System Flowchart</span>
+                            </a>
+                            <a href="https://ed.sc.gov/educators/educator-effectiveness/expanded-adept-resources/https-ed-sc-gov-educators-educator-effectiveness-expanded-adept-resources-educator-evaluation-guidance/south-carolina-teaching-standards-40-rubric-with-updated-environment-domain/" target="_blank" class="p-4 bg-slate-50 rounded-xl border border-slate-200 hover:bg-blue-50 hover:border-blue-200 transition-all group">
+                                <i class="fas fa-file-invoice text-blue-600 mr-3 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-blue-800 font-bold text-sm">SCTS 4.0 Rubric (Updated Environment Domain)</span>
+                            </a>
+                        </div>
+
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 mb-6">
+                            <h4 class="font-bold text-slate-700 text-xs mb-4 uppercase tracking-widest flex items-center">
+                                <i class="fas fa-book-open mr-2 text-blue-500"></i>Evaluation Glossary
+                            </h4>
+                            <dl class="glossary-grid">
+                                <dt>ADEPT</dt>
+                                <dd>Assisting, Developing, and Evaluating Professional Teaching. SC's system for teacher effectiveness.</dd>
+                                <dt>SCTS 4.0</dt>
+                                <dd>South Carolina Teaching Standards. The rubric used to observe and evaluate classroom performance.</dd>
+                                <dt>SLO</dt>
+                                <dd>Student Learning Objective. A measurable, academic goal set to track growth.</dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="relative pl-10 roadmap-step">
+                        <div class="absolute -left-[13px] top-0 bg-blue-200 text-slate-600 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shadow-lg ring-4 ring-white">3</div>
+                        <h3 class="font-bold text-xl text-slate-800">Phase 3: Impact & Sustainability (Days 61–90)</h3>
+                        <ul class="list-none space-y-3 mt-4 text-gray-600">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-blue-300 mt-1 mr-3"></i> <strong>Instructional Rounds:</strong> Peer-observations and standard calibration.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Principal Content -->
+        <div id="content-principal" class="hidden space-y-8 animate-fade">
+            <!-- Principal Mentor Support Section -->
+            <section class="bg-gradient-to-r from-indigo-50 to-slate-100 p-8 rounded-2xl border border-indigo-100 shadow-sm">
+                <div class="flex items-center mb-6">
+                    <div class="bg-indigo-600 p-3 rounded-lg mr-4">
+                        <i class="fas fa-user-tie text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-indigo-900">Admin Executive Mentorship</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm mentor-card border-l-4 border-indigo-600">
+                        <h3 class="font-bold text-lg text-indigo-800 flex items-center">
+                            <i class="fas fa-id-badge mr-2 text-indigo-600"></i>Executive Coaching
+                        </h3>
+                        <p class="text-gray-600 mt-2 leading-relaxed">New principals are matched with a retired, high-performing principal coach for operational guidance and strategic leadership support.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm mentor-card border-l-4 border-indigo-400">
+                        <h3 class="font-bold text-lg text-indigo-800 flex items-center">
+                            <i class="fas fa-users-cog mr-2 text-indigo-400"></i>Leadership PLCs
+                        </h3>
+                        <p class="text-gray-600 mt-2 leading-relaxed">Collaborative professional learning communities grouped by grade level to share best practices in educator effectiveness and climate.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-start mb-8">
+                    <h2 class="text-3xl font-extrabold text-indigo-900">Administrator Roadmap</h2>
+                    <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Leadership Track</span>
+                </div>
+                <div class="space-y-10">
+                    <div class="relative pl-10 roadmap-step border-l-2 border-slate-200 pb-2">
+                        <div class="absolute -left-[13px] top-0 bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shadow-lg ring-4 ring-white">1</div>
+                        <h3 class="font-bold text-xl text-slate-800">Phase 1: Leadership & Operations (Days 1–30)</h3>
+                        <p class="text-gray-600 mt-2">Instructional leadership summits focusing on building a positive school climate and community engagement.</p>
+                    </div>
+                    <div class="relative pl-10 roadmap-step border-l-2 border-slate-200 pb-2">
+                        <div class="absolute -left-[13px] top-0 bg-indigo-400 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shadow-lg ring-4 ring-white">2</div>
+                        <h3 class="font-bold text-xl text-slate-800">Phase 2: Standards & Systems (Days 31–60)</h3>
+                        
+                        <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100 my-6">
+                            <h4 class="font-bold text-indigo-800 text-xs mb-4 uppercase tracking-widest flex items-center">
+                                <i class="fas fa-book-open mr-2 text-indigo-500"></i>Evaluation Glossary
+                            </h4>
+                            <dl class="glossary-grid">
+                                <dt>PADEPP</dt>
+                                <dd>Program for Assisting, Developing, and Evaluating Principal Performance. The statewide system for administrator effectiveness.</dd>
+                            </dl>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <a href="https://ed.sc.gov/educators/school-and-district-administrators/principal-evaluation/expanded-program-for-assisting-developing-and-evaluating-principal-performance-padepp-rubric/" target="_blank" class="flex items-center p-4 bg-white rounded-xl border border-indigo-100 hover:shadow-md transition-all text-indigo-900">
+                                <i class="fas fa-file-pdf mr-3 text-indigo-600"></i>
+                                <span class="font-bold">SCDE PADEPP Rubric & Evaluation Guide</span>
+                            </a>
+                            <a href="https://ed.sc.gov/educators/educator-effectiveness/expanded-adept-resources/https-ed-sc-gov-educators-educator-effectiveness-expanded-adept-resources-educator-evaluation-guidance/adept-contract-levels-and-evaluations2/" target="_blank" class="flex items-center p-4 bg-white rounded-xl border border-indigo-100 hover:shadow-md transition-all text-indigo-900">
+                                <i class="fas fa-file-contract mr-3 text-indigo-600"></i>
+                                <span class="font-bold">ADEPT Contract Levels & Recommendations</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Resources Content -->
+        <div id="content-resources" class="hidden space-y-6 animate-fade">
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="font-extrabold text-2xl mb-6 text-slate-900 flex items-center">
+                        <i class="fas fa-calendar-alt mr-3 text-emerald-500"></i>District Calendar
+                    </h3>
+                    <ul class="space-y-4">
+                        <li>
+                            <a href="#" class="group flex items-center text-blue-600 hover:text-blue-800 font-semibold">
+                                <div class="bg-emerald-50 p-2 rounded mr-3 group-hover:bg-emerald-100">
+                                    <i class="fas fa-external-link-alt text-xs text-emerald-600"></i>
+                                </div>
+                                2026-2027 Official District Calendar
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="font-extrabold text-2xl mb-6 text-slate-900 flex items-center">
+                        <i class="fas fa-shield-alt mr-3 text-red-500"></i>Professional Ethics
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+                            <h4 class="font-bold text-red-900 uppercase text-xs tracking-widest mb-3">Conduct & Safety</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="text-sm text-red-700 hover:underline font-medium flex items-center"><i class="fas fa-lock mr-2"></i> Adult Behavior with Children</a></li>
+                                <li><a href="#" class="text-sm text-red-700 hover:underline font-medium flex items-center"><i class="fas fa-id-card mr-2"></i> SC Educator Code of Ethics</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-20 py-12 bg-white border-t border-gray-200 text-center">
+        <div class="max-w-5xl mx-auto px-6">
+            <p class="text-slate-400 text-sm">&copy; 2026 Berkeley County School District | Professional Learning & Educator Effectiveness</p>
+            <p class="text-slate-300 text-xs mt-2 uppercase tracking-tighter italic">Empowering Teachers, Igniting Students, Creating Futures</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            // Hide all content
+            ['teacher', 'principal', 'resources'].forEach(id => {
+                document.getElementById('content-' + id).classList.add('hidden');
+                document.getElementById('tab-' + id).classList.remove('tab-active');
+            });
+            
+            // Show selected content
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('tab-active');
+            
+            // Scroll to top of content
+            window.scrollTo({ top: 250, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
